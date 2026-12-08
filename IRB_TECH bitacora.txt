@@ -6,3 +6,5 @@
 ## 7 dic 2026
 
 - commit estructura y clases bases
+- primera base de datos, falta estructurarla mejor
+-
