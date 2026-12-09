@@ -49,6 +49,7 @@
     <Compile Include="Modelos\IGarantizable.cs" />
     <Compile Include="Modelos\Registros.cs" />
     <Compile Include="Modelos\Usuario.cs" />
+    <Compile Include="Modelos\VentaRegistradaEventArgs.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utilidades\Extensiones.cs" />
     <Compile Include="Utilidades\IsExternalInit.cs" />
