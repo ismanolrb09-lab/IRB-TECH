@@ -46,10 +46,10 @@
     <Compile Include="Modelos\Enums.cs" />
     <Compile Include="Modelos\Equipo.cs" />
     <Compile Include="Modelos\Excepciones.cs" />
-    <Compile Include="Modelos\Extensiones.cs" />
     <Compile Include="Modelos\IGarantizable.cs" />
     <Compile Include="Modelos\Usuario.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utilidades\Extensiones.cs" />
     <Compile Include="Utilidades\ReporteableAttribute.cs" />
   </ItemGroup>
   <ItemGroup />
