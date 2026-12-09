@@ -1,12 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using IRB_TECH.Utilidades;
 
-namespace IRB_TECH.Compartidos.Modelos
+namespace IRB_TECH.Modelos
 {
-    internal class Equipo
+    public abstract class Equipo
     {
-    }
-}
+        private string _imei;
+        private decimal _precio;
+        private int _almacenamiento;
+
+        [Reporteable("IMEI", 1)]
+        public string Imei
+        {
+            get { return _imei; } set
+            {
+                
