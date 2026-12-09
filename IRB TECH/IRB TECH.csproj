@@ -76,6 +76,15 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\IRB_TECH.Compartidos\IRB_TECH.Compartidos.csproj">
+      <Project>{c0623cbc-ce8c-43f5-8d33-c0eadefbc7ed}</Project>
+      <Name>IRB_TECH.Compartidos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IRB_TECH.Negocio\IRB_TECH.Negocio.csproj">
+      <Project>{30ced775-388a-4337-82ba-c50233eef968}</Project>
+      <Name>IRB_TECH.Negocio</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
