@@ -16,3 +16,4 @@
 - cree el proyecto "compartidos" que serán la mayoría de cosas que usara el programa en si en los diferentes proyectos, asi se ve mas organizado y limpio para saber donde buscar
 - agregue la mayoría de clases principales y una interfaz
 - cree los formularios
+- conexion a la BD
