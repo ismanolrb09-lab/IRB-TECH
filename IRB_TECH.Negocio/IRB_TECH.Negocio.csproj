@@ -47,6 +47,7 @@
     <Compile Include="Reglas Negocio\AuthServicio.cs" />
     <Compile Include="Reglas Negocio\BitacoraServicio.cs" />
     <Compile Include="Reglas Negocio\Inventario.cs" />
+    <Compile Include="Reglas Negocio\InventarioServicio.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IRB_TECH.Compartidos\IRB_TECH.Compartidos.csproj">
