@@ -58,3 +58,56 @@ namespace IRB_TECH.Datos
                 cmd.ExecuteNonQuery();
             }
         }
+        public List<Factura> ObtenerFacturas()
+        {
+            List<Factura> lista = new List<Factura>();
+
+            using (SqlConnection cn = Conexion.Crear())
+            {
+                cn.Open();
+                string sql = "SELECT v.Id, v.Fecha, c.Nombre, v.Subtotal, v.Descuento, v.Itbis, v.Total " +
+                             "FROM Ventas v INNER JOIN Clientes c ON c.Id = v.ClienteId " +
+                             "ORDER BY v.Fecha DESC";
+                SqlCommand cmd = new SqlCommand(sql, cn);
+
+                using (SqlDataReader rd = cmd.ExecuteReader())
+                {
+                    while (rd.Read())
+                    {
+                        lista.Add(new Factura(rd.GetInt32(0), rd.GetDateTime(1), rd.GetString(2),
+                                              rd.GetDecimal(3), rd.GetDecimal(4), rd.GetDecimal(5), rd.GetDecimal(6)));
+                    }
+                }
+            }
+
+            return lista;
+        }
+
+        public List<GarantiaInfo> ObtenerGarantias()
+        {
+            List<GarantiaInfo> lista = new List<GarantiaInfo>();
+
+            using (SqlConnection cn = Conexion.Crear())
+            {
+                cn.Open();
+                string sql = "SELECT d.Imei, e.Marca + ' ' + e.Modelo, c.Nombre, d.GarantiaHasta " +
+               "FROM VentaDetalle d " +
+                 "INNER JOIN Equipos e ON e.Imei = d.Imei " +
+                "INNER JOIN Ventas v ON v.Id = d.VentaId " +
+               "INNER JOIN Clientes c ON c.Id = v.ClienteId " +
+               "ORDER BY d.GarantiaHasta";
+                SqlCommand cmd = new SqlCommand(sql, cn);
+
+                using (SqlDataReader rd = cmd.ExecuteReader())
+                {
+                    while (rd.Read())
+                    {
+                     lista.Add(new GarantiaInfo(rd.GetString(0), rd.GetString(1), rd.GetString(2), rd.GetDateTime(3)));
+                    }
+                }
+            }
+
+            return lista;
+        }
+    }
+}
