@@ -46,6 +46,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Reglas Negocio\AuthServicio.cs" />
     <Compile Include="Reglas Negocio\BitacoraServicio.cs" />
+    <Compile Include="Reglas Negocio\ClienteServicio.cs" />
     <Compile Include="Reglas Negocio\Inventario.cs" />
     <Compile Include="Reglas Negocio\InventarioServicio.cs" />
   </ItemGroup>
