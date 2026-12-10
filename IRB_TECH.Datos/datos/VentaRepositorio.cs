@@ -40,8 +40,8 @@ namespace IRB_TECH.Datos
                 SqlCommand cmd = new SqlCommand(sql, cn);
                 cmd.Parameters.AddWithValue("@venta", ventaId);
                 cmd.Parameters.AddWithValue("@imei", equipo.Imei);
-                cmd.Parameters.AddWithValue("@prisio", equipo.Precio);
-                cmd.Parameters.AddWithValue("@garantisa", equipo.CalcularVencimiento(fecha).Date);
+                cmd.Parameters.AddWithValue("@precio", equipo.Precio);
+                cmd.Parameters.AddWithValue("@garantia", equipo.CalcularVencimiento(fecha).Date);
                 cmd.ExecuteNonQuery();
             }
         }
@@ -53,8 +53,8 @@ namespace IRB_TECH.Datos
             {
                 cn.Open();
                 SqlCommand cmd = new SqlCommand("UPDATE Equipos SET Estado = @estado WHERE Imei = @imei", cn);
-                cmd.Parameters.AddWithValue("@estado",
+                cmd.Parameters.AddWithValue("@estado", (byte)EstadoEquipo.Vendido);
                 cmd.Parameters.AddWithValue("@imei", imei);
-                
+                cmd.ExecuteNonQuery();
             }
         }
