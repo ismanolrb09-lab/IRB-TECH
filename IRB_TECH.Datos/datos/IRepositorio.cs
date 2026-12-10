@@ -1,12 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IRB_TECH.Datos.datos
+namespace IRB_TECH.Datos
 {
-    internal class IRepositorio
+    public interface IRepositorio<T>
     {
+        List<T> ObtenerTodos();
+        T ObtenerPorId(string id);
+        void Agregar(T entidad);
+        void Actualizar(T entidad);
     }
 }
