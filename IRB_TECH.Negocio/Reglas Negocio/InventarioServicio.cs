@@ -41,6 +41,63 @@ namespace IRB_TECH.Negocio
             equipo.Almacenamiento = almacenamiento;
             equipo.Precio = precio;             // lanza ArgumentException si es <= 0
 
+            if (_inventario.BuscarPorImei(imei) != null)
+                throw new ArgumentException("Ya existe un equipo con ese IMEI.");
+
+            _repositorio.Agregar(equipo);
+            _inventario.Agregar(equipo);
+        }
+
+        // Busqueda por IMEI, marca o modelo (sin importar mayúsculas)
+        public List<Equipo> Buscar(string texto)
+        {
+            return _inventario.Filtrar(eq =>
+                eq.Imei.ContieneIgnorandoCase(texto) ||
+                eq.Marca.ContieneIgnorandoCase(texto) ||
+                eq.Modelo.ContieneIgnorandoCase(texto));
+        }
+
+        public List<Equipo> Disponibles()
+        {
+            return _inventario.Filtrar(eq => eq.Estado == EstadoEquipo.Disponible);
+        }
+
+        public List<Equipo> ObtenerTodos()
+        {
+            return new List<Equipo>(_inventario);
+        }
+
+        public List<Equipo> Ordenados()
+        {
+            return _inventario.Ordenados();
+        }
+
+        // Ciclo sobre la lista
+        public decimal ValorDisponible()
+        {
+            decimal total = 0;
+            foreach (Equipo equipo in _inventario)
+            {
+                if (equipo.Estado == EstadoEquipo.Disponible)
+                    total += equipo.Precio;
+            }
+            return total;
+        }
+
+        // Dictionary= cantidad de equipos por marca
+        public Dictionary<string, int> ResumenPorMarca()
+        {
+            Dictionary<string, int> resumen = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (Equipo equipo in _inventario)
+            {
+                if (resumen.ContainsKey(equipo.Marca))
+                    resumen[equipo.Marca]++;
+                else
+                    resumen[equipo.Marca] = 1;
+            }
+
+            return resumen;
         }
     }
 }
