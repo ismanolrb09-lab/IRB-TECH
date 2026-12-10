@@ -64,3 +64,43 @@ namespace IRB_TECH.Datos
                 cmd.ExecuteNonQuery();
             }
         }
+
+        public void Actualizar(Equipo equipo)
+        {
+            using (SqlConnection cn = Conexion.Crear())
+            {
+                cn.Open();
+                string sql = "UPDATE Equipos SET Marca = @marca, Modelo = @modelo, " +
+                             "Almacenamiento = @almacenamiento, Precio = @precio, Estado = @estado " +
+                             "WHERE Imei = @imei";
+                SqlCommand cmd = new SqlCommand(sql, cn);
+                cmd.Parameters.AddWithValue("@imei", equipo.Imei);
+                cmd.Parameters.AddWithValue("@marca", equipo.Marca);
+                cmd.Parameters.AddWithValue("@modelo", equipo.Modelo);
+                cmd.Parameters.AddWithValue("@almacenamiento", equipo.Almacenamiento);
+                cmd.Parameters.AddWithValue("@precio", equipo.Precio);
+                cmd.Parameters.AddWithValue("@estado", (byte)equipo.Estado);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        // Convierte una fila en un CelularNuevo o CelularUsado
+        private Equipo LeerEquipo(SqlDataReader rd)
+        {
+            Equipo equipo;
+            if (rd.GetByte(3) == 0)
+                equipo = new CelularNuevo();
+            else
+                equipo = new CelularUsado();
+
+            equipo.Imei = rd.GetString(0);
+            equipo.Marca = rd.GetString(1);
+            equipo.Modelo = rd.GetString(2);
+            equipo.Almacenamiento = rd.GetInt32(4);
+            equipo.Precio = rd.GetDecimal(5);
+            equipo.Estado = (EstadoEquipo)rd.GetByte(6);
+
+            return equipo;
+        }
+    }
+}
