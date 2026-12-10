@@ -29,3 +29,32 @@ namespace IRB_TECH.Datos
                 return (int)cmd.ExecuteScalar();
             }
         }
+        // Guarda un equipo vendido con la fecha en que vence su garantía
+        public void GuardarDetalle(int ventaId, Equipo equipo, DateTime fecha)
+        {
+            using (SqlConnection cn = Conexion.Crear())
+            {
+                cn.Open();
+                string sql = "INSERT INTO VentaDetalle (VentaId, Imei, PrecioVenta, GarantiaHasta) " +
+                             "VALUES (@venta, @imei, @precio, @garantia)";
+                SqlCommand cmd = new SqlCommand(sql, cn);
+                cmd.Parameters.AddWithValue("@venta", ventaId);
+                cmd.Parameters.AddWithValue("@imei", equipo.Imei);
+                cmd.Parameters.AddWithValue("@prisio", equipo.Precio);
+                cmd.Parameters.AddWithValue("@garantisa", equipo.CalcularVencimiento(fecha).Date);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        // Cambia el estado del equipo a Vendido
+        public void MarcarVendido(string imei)
+        {
+            using (SqlConnection cn = Conexion.Crear())
+            {
+                cn.Open();
+                SqlCommand cmd = new SqlCommand("UPDATE Equipos SET Estado = @estado WHERE Imei = @imei", cn);
+                cmd.Parameters.AddWithValue("@estado",
+                cmd.Parameters.AddWithValue("@imei", imei);
+                
+            }
+        }
