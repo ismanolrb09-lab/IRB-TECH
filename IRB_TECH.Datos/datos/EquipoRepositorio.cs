@@ -12,3 +12,20 @@ namespace IRB_TECH.Datos
     {
         private const string Consulta =
             "SELECT Imei, Marca, Modelo, Condicion, Almacenamiento, Precio, Estado FROM Equipos";
+        public List<Equipo> ObtenerTodos()
+        {
+        List<Equipo> lista = new List<Equipo>();
+
+        using (SqlConnection cn = Conexion.Crear())
+            {
+         cn.Open();
+          SqlCommand cmd = new SqlCommand(Consulta, cn);
+
+          using (SqlDataReader rd = cmd.ExecuteReader())
+                {
+            while (rd.Read())
+             {
+              lista.Add(LeerEquipo(rd));
+            }
+          }
+      
