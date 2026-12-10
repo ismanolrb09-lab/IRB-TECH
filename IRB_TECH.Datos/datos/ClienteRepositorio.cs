@@ -33,18 +33,47 @@ namespace IRB_TECH.Datos
         // El "id" aquí es la cédula
         public Cliente ObtenerPorId(string cedula)
         {
+            foreach (Cliente cliente in ObtenerTodos())
+            {
+                if (cliente.Cedula == cedula)
+                    return cliente;
+            }
+
+            return null;   // no se encontró, mas facil asi
+        }
+
+        public void Agregar(Cliente cliente)
+        {
             using (SqlConnection cn = Conexion.Crear())
             {
                 cn.Open();
-                SqlCommand cmd = new SqlCommand(Consulta + " WHERE Cedula = @cedula", cn);
-                cmd.Parameters.AddWithValue("@cedula", cedula);
-
-                using (SqlDataReader rd = cmd.ExecuteReader())
-                {
-                    if (rd.Read())
-                        return LeerCliente(rd);
-                }
+                SqlCommand cmd = new SqlCommand(
+                "INSERT INTO Clientes (Cedula, Nombre, Telefono) VALUES (@cedula, @nombre, @telefono)", cn);
+                cmd.Parameters.AddWithValue("@cedula", cliente.Cedula);
+                cmd.Parameters.AddWithValue("@nombre", cliente.Nombre);
+                cmd.Parameters.AddWithValue("@telefono", cliente.Telefono);
+                cmd.ExecuteNonQuery();
             }
-
-            return null;
         }
+
+        public void Actualizar(Cliente cliente)
+        {
+            using (SqlConnection cn = Conexion.Crear())
+            {
+                cn.Open();
+                SqlCommand cmd = new SqlCommand(
+                "UPDATE Clientes SET Nombre = @nombre, Telefono = @telefono WHERE Cedula = @cedula", cn);
+                cmd.Parameters.AddWithValue("@cedula", cliente.Cedula);
+                cmd.Parameters.AddWithValue("@nombre", cliente.Nombre);
+                cmd.Parameters.AddWithValue("@telefono", cliente.Telefono);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        private Cliente LeerCliente(SqlDataReader rd)
+        {
+            string telefono = rd.IsDBNull(3) ? "" : rd.GetString(3);
+            return new Cliente(rd.GetInt32(0), rd.GetString(1), rd.GetString(2), telefono);
+        }
+    }
+}
