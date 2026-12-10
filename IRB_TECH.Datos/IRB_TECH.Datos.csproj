@@ -48,6 +48,7 @@
     <Compile Include="datos\ClienteRepositorio.cs" />
     <Compile Include="datos\EquipoRepositorio.cs" />
     <Compile Include="datos\IRepositorio.cs" />
+    <Compile Include="datos\VentaRepositorio.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
