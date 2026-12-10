@@ -30,3 +30,21 @@ namespace IRB_TECH.Datos
 
             return lista;
         }
+        // El "id" aquí es la cédula
+        public Cliente ObtenerPorId(string cedula)
+        {
+            using (SqlConnection cn = Conexion.Crear())
+            {
+                cn.Open();
+                SqlCommand cmd = new SqlCommand(Consulta + " WHERE Cedula = @cedula", cn);
+                cmd.Parameters.AddWithValue("@cedula", cedula);
+
+                using (SqlDataReader rd = cmd.ExecuteReader())
+                {
+                    if (rd.Read())
+                        return LeerCliente(rd);
+                }
+            }
+
+            return null;
+        }
