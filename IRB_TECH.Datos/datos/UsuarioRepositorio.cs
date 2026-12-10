@@ -12,8 +12,4 @@ namespace IRB_TECH.Datos
         public Usuario ObtenerPorNombre(string nombreUsuario)
         {
             using (SqlConnection cn = Conexion.Crear())
-            {
-                cn.Open();
-                SqlCommand cmd = new SqlCommand(
-                    "SELECT Id, Usuario, NombreCompleto, Activo, Intentos FROM Usuarios WHERE Usuario = @usuario", cn);
-                cmd.Parameters.AddWithValue("@usuario", nombreUsuario);
+       

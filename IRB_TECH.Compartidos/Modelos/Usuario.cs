@@ -11,7 +11,5 @@ namespace IRB_TECH.Modelos
         public int Id { get; set; }
         public string NombreUsuario { get; set; }
         public string NombreCompleto { get; set; }
-        public bool Activo { get; set; }
-        public int Intentos { get; set; }
     }
 }
