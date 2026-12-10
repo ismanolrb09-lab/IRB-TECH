@@ -5,30 +5,35 @@ using System.Threading.Tasks;
 using System.Data.SqlClient;
 using IRB_TECH.Modelos;
 
-
 namespace IRB_TECH.Datos
 {
     public class EquipoRepositorio : IRepositorio<Equipo>
     {
         private const string Consulta =
             "SELECT Imei, Marca, Modelo, Condicion, Almacenamiento, Precio, Estado FROM Equipos";
+
         public List<Equipo> ObtenerTodos()
         {
-        List<Equipo> lista = new List<Equipo>();
+            List<Equipo> lista = new List<Equipo>();
 
-        using (SqlConnection cn = Conexion.Crear())
+            using (SqlConnection cn = Conexion.Crear())
             {
-         cn.Open();
-          SqlCommand cmd = new SqlCommand(Consulta, cn);
+                cn.Open();
+                SqlCommand cmd = new SqlCommand(Consulta, cn);
 
-          using (SqlDataReader rd = cmd.ExecuteReader())
+                using (SqlDataReader rd = cmd.ExecuteReader())
                 {
-            while (rd.Read())
-             {
-              lista.Add(LeerEquipo(rd));
+                    while (rd.Read())
+                    {
+                        lista.Add(LeerEquipo(rd));
+                    }
+                }
             }
-          }
-          public Equipo ObtenerPorId(string imei)
+
+            return lista;
+        }
+
+        public Equipo ObtenerPorId(string imei)
         {
             using (SqlConnection cn = Conexion.Crear())
             {
