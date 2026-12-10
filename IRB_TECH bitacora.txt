@@ -3,17 +3,27 @@
 - Armé la estructura de carpetas: Modelos, Servicios, Utilidades.
 - mayoría de esquematización completada
 
-## 7 dic 2026
+## 5,6 dic 2026
 
 - commit estructura y clases bases
 - primera base de datos, falta estructurarla mejor
 - Enums
 - Excepciones
 
-## 8 dic 2026
+## 7,8 dic 2026
 
 - separación del proyecto en capas
 - cree el proyecto "compartidos" que serán la mayoría de cosas que usara el programa en si en los diferentes proyectos, asi se ve mas organizado y limpio para saber donde buscar
 - agregue la mayoría de clases principales y una interfaz
 - cree los formularios
 - conexion a la BD
+
+## 9 dic 2026
+- clases relacionadas a la capa datos
+- fix forms
+- fix clases anteriores
+- creación de las clases para la capa datos
+- creación de clases con reglas de negocio para el login y la bitácora
+
+##
+
