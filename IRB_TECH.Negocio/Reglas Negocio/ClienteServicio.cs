@@ -19,6 +19,7 @@ namespace IRB_TECH.Negocio
                 throw new ArgumentException("La cédula debe tener 11 dígitos.");
 
             return _repositorio.ObtenerPorId(cedula);
+        }
          public Cliente Registrar(string cedula, string nombre, string telefono)
         {
             if (!cedula.TieneSoloDigitos(11))
