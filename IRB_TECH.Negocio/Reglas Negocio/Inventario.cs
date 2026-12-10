@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IRB_TECH.Datos
+namespace IRB_TECH.Negocio.Reglas_Negocio
 {
-    public class Class1
+    internal class Inventario
     {
     }
 }

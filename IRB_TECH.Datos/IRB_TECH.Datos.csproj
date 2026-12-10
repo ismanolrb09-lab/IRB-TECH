@@ -43,7 +43,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
     <Compile Include="Conexion\Conexion.cs" />
     <Compile Include="datos\BitacoraRepositorio.cs" />
     <Compile Include="datos\ClienteRepositorio.cs" />

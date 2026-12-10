@@ -43,8 +43,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reglas Negocio\Inventario.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IRB_TECH.Compartidos\IRB_TECH.Compartidos.csproj">
