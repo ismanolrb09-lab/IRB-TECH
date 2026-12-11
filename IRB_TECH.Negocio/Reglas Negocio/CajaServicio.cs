@@ -68,7 +68,7 @@ namespace IRB_TECH.Negocio
         public Factura Vender(Cliente cliente, List<Equipo> equipos, TipoPago pago)
         {
             if (cliente == null)
-                throw new VentaInvalidaException("Debes seleccionar o guardar un cliente.");
+                throw new VentaInvalidaException("Debes seleccionar un cliente de la lista.");
 
             if (equipos == null || equipos.Count == 0)
                 throw new VentaInvalidaException("La venta debe tener al menos un equipo.");

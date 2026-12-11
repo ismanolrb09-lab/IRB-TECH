@@ -26,6 +26,54 @@ namespace IRB_TECH
             btnEliminar.Click += btnEliminar_Click;
             txtBuscar.TextChanged += Filtrar;
             cboEstado.SelectedIndexChanged += Filtrar;
+
+            // Limites de los campos
+            txtImei.MaxLength = 15;
+            txtMarca.MaxLength = 30;
+            txtModelo.MaxLength = 40;
+            txtPrecio.MaxLength = 10;
+            txtBuscar.MaxLength = 40;
+            txtImei.KeyPress += SoloNumeros;
+            txtMarca.KeyPress += SoloLetras;
+            txtModelo.KeyPress += LetrasYNumeros;
+            txtPrecio.KeyPress += SoloPrecio;
+        }
+
+        // IMEI: solo digitos
+        private void SoloNumeros(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+                e.Handled = true;
+        }
+
+        // Marca: solo letras y espacios
+        private void SoloLetras(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsLetter(e.KeyChar) && e.KeyChar != ' ')
+                e.Handled = true;
+        }
+
+        // Modelo: letras, numeros, espacio y guion (ej: "Galaxy S21", "Note 12-Pro")
+        private void LetrasYNumeros(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsLetterOrDigit(e.KeyChar)
+                && e.KeyChar != ' ' && e.KeyChar != '-')
+                e.Handled = true;
+        }
+
+        // Precio: digitos y un solo punto o coma decimal
+        private void SoloPrecio(object sender, KeyPressEventArgs e)
+        {
+            TextBox caja = (TextBox)sender;
+
+            if (char.IsControl(e.KeyChar) || char.IsDigit(e.KeyChar))
+                return;
+
+            bool esSeparador = e.KeyChar == '.' || e.KeyChar == ',';
+            if (esSeparador && !caja.Text.Contains(".") && !caja.Text.Contains(","))
+                return;
+
+            e.Handled = true;
         }
 
         private void FrmEquipos_Load(object sender, EventArgs e)

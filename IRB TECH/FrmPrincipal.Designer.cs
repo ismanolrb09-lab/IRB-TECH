@@ -30,6 +30,7 @@
         {
             this.menuLateral = new System.Windows.Forms.MenuStrip();
             this.mnuLogo = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuInicio = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuEquipos = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuVentas = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuReportes = new System.Windows.Forms.ToolStripMenuItem();
@@ -54,6 +55,7 @@
             this.menuLateral.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.menuLateral.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuLogo,
+            this.mnuInicio,
             this.mnuEquipos,
             this.mnuVentas,
             this.mnuReportes,
@@ -69,9 +71,18 @@
             this.mnuLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(33)))), ((int)(((byte)(92)))));
             this.mnuLogo.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.mnuLogo.Name = "mnuLogo";
+            this.mnuLogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(203)))), ((int)(((byte)(246)))));
             this.mnuLogo.Padding = new System.Windows.Forms.Padding(10, 20, 10, 30);
             this.mnuLogo.Size = new System.Drawing.Size(195, 91);
             this.mnuLogo.Text = "IRB TECH";
+            // 
+            // mnuInicio
+            // 
+            this.mnuInicio.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(203)))), ((int)(((byte)(246)))));
+            this.mnuInicio.Name = "mnuInicio";
+            this.mnuInicio.Padding = new System.Windows.Forms.Padding(10, 12, 10, 12);
+            this.mnuInicio.Size = new System.Drawing.Size(195, 49);
+            this.mnuInicio.Text = "Inicio";
             // 
             // mnuEquipos
             // 
@@ -108,9 +119,10 @@
             // lblBienvenida
             // 
             this.lblBienvenida.AutoSize = true;
-            this.lblBienvenida.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBienvenida.Location = new System.Drawing.Point(250, 24);
+            this.lblBienvenida.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBienvenida.Location = new System.Drawing.Point(234, 28);
             this.lblBienvenida.Name = "lblBienvenida";
+            this.lblBienvenida.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(33)))), ((int)(((byte)(92)))));
             this.lblBienvenida.Size = new System.Drawing.Size(96, 37);
             this.lblBienvenida.TabIndex = 1;
             this.lblBienvenida.Text = "label1";
@@ -119,10 +131,11 @@
             // 
             this.lblTituloTotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(225)))), ((int)(((byte)(203)))));
             this.lblTituloTotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(4)))), ((int)(((byte)(52)))), ((int)(((byte)(44)))));
-            this.lblTituloTotal.Location = new System.Drawing.Point(250, 90);
+            this.lblTituloTotal.Location = new System.Drawing.Point(234, 100);
             this.lblTituloTotal.Name = "lblTituloTotal";
-            this.lblTituloTotal.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.lblTituloTotal.Size = new System.Drawing.Size(280, 30);
+            this.lblTituloTotal.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTituloTotal.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.lblTituloTotal.Size = new System.Drawing.Size(538, 38);
             this.lblTituloTotal.TabIndex = 2;
             this.lblTituloTotal.Text = "Equipos en inventario";
             this.lblTituloTotal.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
@@ -130,12 +143,12 @@
             // lblTotal
             // 
             this.lblTotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(225)))), ((int)(((byte)(203)))));
-            this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 28F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(4)))), ((int)(((byte)(52)))), ((int)(((byte)(44)))));
-            this.lblTotal.Location = new System.Drawing.Point(250, 120);
+            this.lblTotal.Location = new System.Drawing.Point(234, 138);
             this.lblTotal.Name = "lblTotal";
-            this.lblTotal.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.lblTotal.Size = new System.Drawing.Size(280, 80);
+            this.lblTotal.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.lblTotal.Size = new System.Drawing.Size(538, 84);
             this.lblTotal.TabIndex = 3;
             this.lblTotal.Text = "0";
             this.lblTotal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -144,10 +157,11 @@
             // 
             this.lblTituloDisponibles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(203)))), ((int)(((byte)(246)))));
             this.lblTituloDisponibles.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(33)))), ((int)(((byte)(92)))));
-            this.lblTituloDisponibles.Location = new System.Drawing.Point(550, 90);
+            this.lblTituloDisponibles.Location = new System.Drawing.Point(792, 100);
             this.lblTituloDisponibles.Name = "lblTituloDisponibles";
-            this.lblTituloDisponibles.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.lblTituloDisponibles.Size = new System.Drawing.Size(280, 30);
+            this.lblTituloDisponibles.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTituloDisponibles.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.lblTituloDisponibles.Size = new System.Drawing.Size(538, 38);
             this.lblTituloDisponibles.TabIndex = 4;
             this.lblTituloDisponibles.Text = "Disponibles";
             this.lblTituloDisponibles.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
@@ -155,12 +169,12 @@
             // lblDisponibles
             // 
             this.lblDisponibles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(203)))), ((int)(((byte)(246)))));
-            this.lblDisponibles.Font = new System.Drawing.Font("Segoe UI", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDisponibles.Font = new System.Drawing.Font("Segoe UI", 28F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDisponibles.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(33)))), ((int)(((byte)(92)))));
-            this.lblDisponibles.Location = new System.Drawing.Point(550, 120);
+            this.lblDisponibles.Location = new System.Drawing.Point(792, 138);
             this.lblDisponibles.Name = "lblDisponibles";
-            this.lblDisponibles.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.lblDisponibles.Size = new System.Drawing.Size(280, 80);
+            this.lblDisponibles.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.lblDisponibles.Size = new System.Drawing.Size(538, 84);
             this.lblDisponibles.TabIndex = 5;
             this.lblDisponibles.Text = "0";
             this.lblDisponibles.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -169,10 +183,11 @@
             // 
             this.lblTituloValor.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(196)))), ((int)(((byte)(179)))));
             this.lblTituloValor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(74)))), ((int)(((byte)(27)))), ((int)(((byte)(12)))));
-            this.lblTituloValor.Location = new System.Drawing.Point(850, 90);
+            this.lblTituloValor.Location = new System.Drawing.Point(1350, 100);
             this.lblTituloValor.Name = "lblTituloValor";
-            this.lblTituloValor.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.lblTituloValor.Size = new System.Drawing.Size(340, 30);
+            this.lblTituloValor.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTituloValor.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.lblTituloValor.Size = new System.Drawing.Size(538, 38);
             this.lblTituloValor.TabIndex = 6;
             this.lblTituloValor.Text = "Valor disponible";
             this.lblTituloValor.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
@@ -180,38 +195,41 @@
             // lblValor
             // 
             this.lblValor.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(196)))), ((int)(((byte)(179)))));
-            this.lblValor.Font = new System.Drawing.Font("Segoe UI", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblValor.Font = new System.Drawing.Font("Segoe UI", 28F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblValor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(74)))), ((int)(((byte)(27)))), ((int)(((byte)(12)))));
-            this.lblValor.Location = new System.Drawing.Point(850, 120);
+            this.lblValor.Location = new System.Drawing.Point(1350, 138);
             this.lblValor.Name = "lblValor";
-            this.lblValor.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.lblValor.Size = new System.Drawing.Size(340, 80);
+            this.lblValor.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.lblValor.Size = new System.Drawing.Size(538, 84);
             this.lblValor.TabIndex = 7;
             this.lblValor.Text = "RD$ 0.00";
             this.lblValor.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label1
             // 
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 12.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(246, 230);
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(234, 258);
             this.label1.Name = "label1";
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(33)))), ((int)(((byte)(92)))));
+            this.label1.AutoSize = true;
             this.label1.Size = new System.Drawing.Size(169, 27);
             this.label1.TabIndex = 8;
             this.label1.Text = "Equipos por marca";
             // 
             // lstMarcas
             // 
-            this.lstMarcas.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.lstMarcas.Font = new System.Drawing.Font("Consolas", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lstMarcas.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lstMarcas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(74)))), ((int)(((byte)(183)))));
             this.lstMarcas.FormattingEnabled = true;
             this.lstMarcas.IntegralHeight = false;
-            this.lstMarcas.ItemHeight = 22;
-            this.lstMarcas.Location = new System.Drawing.Point(250, 260);
+            this.lstMarcas.ItemHeight = 44;
+            this.lstMarcas.Location = new System.Drawing.Point(234, 296);
             this.lstMarcas.Name = "lstMarcas";
-            this.lstMarcas.Size = new System.Drawing.Size(940, 330);
+            this.lstMarcas.BackColor = System.Drawing.Color.White;
+            this.lstMarcas.SelectionMode = System.Windows.Forms.SelectionMode.None;
+            this.lstMarcas.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.lstMarcas.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.lstMarcas.Size = new System.Drawing.Size(1654, 176);
             this.lstMarcas.TabIndex = 9;
             // 
             // FrmPrincipal
@@ -249,6 +267,7 @@
 
         private System.Windows.Forms.MenuStrip menuLateral;
         private System.Windows.Forms.ToolStripMenuItem mnuLogo;
+        private System.Windows.Forms.ToolStripMenuItem mnuInicio;
         private System.Windows.Forms.ToolStripMenuItem mnuEquipos;
         private System.Windows.Forms.ToolStripMenuItem mnuVentas;
         private System.Windows.Forms.ToolStripMenuItem mnuReportes;
