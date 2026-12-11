@@ -7,12 +7,11 @@ namespace IRB_TECH.Utilidades
 {
     public static class Extensiones
     {
-        //1) Dinero: RD$ 1,234.50
+        // Dinero en formato dominicano (es-DO): RD$ 1,234.50
         public static string ToDinero(this decimal valor)
         {
-            return "RD$ " + valor.ToString("N2");
+            return "RD$ " + valor.ToString("N2", new System.Globalization.CultureInfo("es-DO"));
         }
-
         //2) True si el texto tiene exactamente lo q es "cantidad" dígitos
         public static bool TieneSoloDigitos(this string texto, int cantidad)
         {
