@@ -4,9 +4,8 @@ namespace IRB_TECH.Datos
 {
     public static class Conexion
     {
-       //conexion a la bdD
-        private const string Cadena =@"Server=.\SQLEXPRESS;Database=IRBTech;Trusted_Connection=True;";
-
+        //conexion a la bdD
+        private const string Cadena = @"Server=.;Database=IRBTech;Trusted_Connection=True;";
         public static SqlConnection Crear()
         {
             return new SqlConnection(Cadena);
