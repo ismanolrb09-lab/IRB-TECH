@@ -88,6 +88,16 @@ namespace IRB_TECH.Datos
                 cmd.ExecuteNonQuery();
             }
         }
+        public void Eliminar(string imei)
+        {
+            using (SqlConnection cn = Conexion.Crear())
+            {
+                cn.Open();
+                SqlCommand cmd = new SqlCommand("DELETE FROM Equipos WHERE Imei = @imei", cn);
+                cmd.Parameters.AddWithValue("@imei", imei);
+                cmd.ExecuteNonQuery();
+            }
+        }
 
         // Convierte una fila en un CelularNuevo o CelularUsado
         private Equipo LeerEquipo(SqlDataReader rd)

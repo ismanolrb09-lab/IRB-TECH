@@ -3,18 +3,142 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient;
+using IRB_TECH.Modelos;
+using IRB_TECH.Negocio;
 
 namespace IRB_TECH
 {
     public partial class FrmEquipos : Form
     {
+        private readonly InventarioServicio _servicio = new InventarioServicio();
+
         public FrmEquipos()
         {
             InitializeComponent();
+            Load += FrmEquipos_Load;
+            mnuVolver.Click += mnuVolver_Click;
+            btnAgregar.Click += btnAgregar_Click;
+            btnOrdenar.Click += btnOrdenar_Click;
+            txtBuscar.TextChanged += Filtrar;
+            cboEstado.SelectedIndexChanged += Filtrar;
+        }
+
+        private void FrmEquipos_Load(object sender, EventArgs e)
+        {
+            cboCondicion.Items.Add("Nuevo");
+            cboCondicion.Items.Add("Usado");
+            cboCondicion.SelectedIndex = 0;
+
+            cboEstado.Items.Add("Todos");
+            foreach (string nombre in Enum.GetNames(typeof(EstadoEquipo)))
+            {
+                cboEstado.Items.Add(nombre);
+            }
+            cboEstado.SelectedIndex = 0;
+
+            try
+            {
+                _servicio.Cargar();
+                AplicarFiltros();
+            }
+            catch (SqlException)
+            {
+                MessageBox.Show("No se pudo conectar con la base de datos.", "Error",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void mnuVolver_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void Filtrar(object sender, EventArgs e)
+        {
+            AplicarFiltros();
+        }
+
+        private void AplicarFiltros()
+        {
+            List<Equipo> lista = _servicio.Buscar(txtBuscar.Text.Trim());
+
+            if (cboEstado.SelectedIndex > 0)
+            {
+                EstadoEquipo estado = (EstadoEquipo)Enum.Parse(typeof(EstadoEquipo), cboEstado.Text);
+                lista = lista.FindAll(eq => eq.Estado == estado);   // lambda como filtro
+            }
+
+            MostrarEnGrid(lista);
+        }
+
+        private void MostrarEnGrid(List<Equipo> lista)
+        {
+            dgvEquipos.DataSource = null;
+            dgvEquipos.DataSource = lista;
+
+            if (dgvEquipos.Columns["Precio"] != null)
+                dgvEquipos.Columns["Precio"].DefaultCellStyle.Format = "N2";
+
+            lblTotal.Text = "Mostrando " + lista.Count + " equipo(s)";
+        }
+
+        private void btnOrdenar_Click(object sender, EventArgs e)
+        {
+            MostrarEnGrid(_servicio.Ordenados());
+        }
+
+        private void btnAgregar_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                decimal precio;
+                if (!decimal.TryParse(txtPrecio.Text, out precio))
+                {
+                    MessageBox.Show("El precio debe ser un número.", "Dato inválido",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                Condicion condicion = cboCondicion.SelectedIndex == 0 ? Condicion.Nuevo : Condicion.Usado;
+
+                _servicio.AgregarEquipo(txtImei.Text.Trim(), txtMarca.Text, txtModelo.Text,
+                                        condicion, (int)nudAlmacenamiento.Value, precio);
+
+                BitacoraServicio.Registrar(Sesion.Actual.NombreUsuario, "EQUIPO_AGREGADO", txtImei.Text.Trim());
+
+                LimpiarCampos();
+                AplicarFiltros();
+                MessageBox.Show("Equipo agregado correctamente.", "Listo",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (ImeiInvalidoException ex)
+            {
+                MessageBox.Show(ex.Message, "IMEI inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show(ex.Message, "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (SqlException)
+            {
+                MessageBox.Show("No se pudo guardar en la base de datos.", "Error",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void LimpiarCampos()
+        {
+            txtImei.Clear();
+            txtMarca.Clear();
+            txtModelo.Clear();
+            txtPrecio.Clear();
+            nudAlmacenamiento.Value = 128;
+            cboCondicion.SelectedIndex = 0;
+            txtImei.Focus();
         }
     }
 }

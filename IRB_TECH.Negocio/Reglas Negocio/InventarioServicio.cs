@@ -84,6 +84,20 @@ namespace IRB_TECH.Negocio
             return total;
         }
 
+        public void EliminarEquipo(string imei)
+        {
+            Equipo equipo = _inventario.BuscarPorImei(imei);
+
+            if (equipo == null)
+                throw new ArgumentException("El equipo no existe.");
+
+            if (equipo.Estado != EstadoEquipo.Disponible)
+                throw new ArgumentException("Solo se pueden eliminar equipos disponibles.");
+
+            _repositorio.Eliminar(imei);
+            Cargar();   // vuelve a leer el inventario desde la base de datos
+        }
+
         // Dictionary= cantidad de equipos por marca
         public Dictionary<string, int> ResumenPorMarca()
         {
