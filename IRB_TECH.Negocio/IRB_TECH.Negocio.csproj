@@ -51,6 +51,7 @@
     <Compile Include="Reglas Negocio\ExportacionServicio.cs" />
     <Compile Include="Reglas Negocio\Inventario.cs" />
     <Compile Include="Reglas Negocio\InventarioServicio.cs" />
+    <Compile Include="Reglas Negocio\ReporteServicio.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IRB_TECH.Compartidos\IRB_TECH.Compartidos.csproj">
