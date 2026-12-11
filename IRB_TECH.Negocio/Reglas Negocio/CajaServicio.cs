@@ -78,3 +78,31 @@ namespace IRB_TECH.Negocio
                 if (equipo.Estado != EstadoEquipo.Disponible)
                     throw new EquipoNoDisponibleException(equipo.Imei, equipo.Estado);
             }
+
+            decimal subtotal, descuento, itbis, total;
+            CalcularTotales(equipos, pago, out subtotal, out descuento, out itbis, out total);
+
+            DateTime fecha = DateTime.Now;
+
+            // Primero se guarda la venta (aun sin numero de factura)
+            Factura borrador = new Factura(0, fecha, cliente.Nombre, subtotal, descuento, itbis, total);
+            int ventaId = _ventas.GuardarVenta(cliente.Id, pago, borrador);
+
+            // Luego a cada equipo> su detalle y su estado
+            foreach (Equipo equipo in equipos)
+            {
+                _ventas.GuardarDetalle(ventaId, equipo, fecha);
+                _ventas.MarcarVendido(equipo.Imei);
+                equipo.Estado = EstadoEquipo.Vendido;
+            }
+
+            Factura factura = new Factura(ventaId, fecha, cliente.Nombre, subtotal, descuento, itbis, total);
+
+            // Avisa a todos los suscriptores
+            if (VentaRegistrada != null)
+                VentaRegistrada(this, new VentaRegistradaEventArgs(factura, equipos.Count));
+
+            return factura;
+        }
+    }
+}
