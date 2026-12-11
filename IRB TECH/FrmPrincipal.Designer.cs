@@ -66,7 +66,7 @@
             // 
             // mnuLogo
             // 
-            this.mnuLogo.BackColor = System.Drawing.Color.White;
+            this.mnuLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(33)))), ((int)(((byte)(92)))));
             this.mnuLogo.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.mnuLogo.Name = "mnuLogo";
             this.mnuLogo.Padding = new System.Windows.Forms.Padding(10, 20, 10, 30);
@@ -233,8 +233,11 @@
             this.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.MainMenuStrip = this.menuLateral;
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.MinimumSize = new System.Drawing.Size(1000, 600);
             this.Name = "FrmPrincipal";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "IRB TECH - Tienda de celulares";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.menuLateral.ResumeLayout(false);
             this.menuLateral.PerformLayout();
             this.ResumeLayout(false);
