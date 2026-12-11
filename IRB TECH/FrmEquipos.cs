@@ -23,6 +23,7 @@ namespace IRB_TECH
             mnuVolver.Click += mnuVolver_Click;
             btnAgregar.Click += btnAgregar_Click;
             btnOrdenar.Click += btnOrdenar_Click;
+            btnEliminar.Click += btnEliminar_Click;
             txtBuscar.TextChanged += Filtrar;
             cboEstado.SelectedIndexChanged += Filtrar;
         }
@@ -89,6 +90,43 @@ namespace IRB_TECH
         private void btnOrdenar_Click(object sender, EventArgs e)
         {
             MostrarEnGrid(_servicio.Ordenados());
+        }
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            if (dgvEquipos.CurrentRow == null)
+            {
+                MessageBox.Show("Selecciona un equipo de la tabla.", "Eliminar",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            Equipo seleccionado = dgvEquipos.CurrentRow.DataBoundItem as Equipo;
+            if (seleccionado == null)
+                return;
+
+            DialogResult respuesta = MessageBox.Show("¿Eliminar " + seleccionado + "?", "Confirmar",
+                                                     MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (respuesta != DialogResult.Yes)
+                return;
+
+            try
+            {
+                _servicio.EliminarEquipo(seleccionado.Imei);
+                BitacoraServicio.Registrar(Sesion.Actual.NombreUsuario, "EQUIPO_ELIMINADO", seleccionado.Imei);
+
+                AplicarFiltros();
+                MessageBox.Show("Equipo eliminado.", "Listo",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show(ex.Message, "No se puede eliminar", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (SqlException)
+            {
+                MessageBox.Show("No se pudo eliminar en la base de datos.", "Error",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnAgregar_Click(object sender, EventArgs e)
