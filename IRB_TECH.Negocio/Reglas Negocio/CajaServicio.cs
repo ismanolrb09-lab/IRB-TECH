@@ -104,5 +104,14 @@ namespace IRB_TECH.Negocio
 
             return factura;
         }
+        public List<Factura> ObtenerFacturas()
+        {
+            return _ventas.ObtenerFacturas();
+        }
+
+        public List<GarantiaInfo> ObtenerGarantias()
+        {
+            return _ventas.ObtenerGarantias();
+        }
     }
 }
