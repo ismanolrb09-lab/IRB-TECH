@@ -48,6 +48,7 @@
     <Compile Include="Reglas Negocio\BitacoraServicio.cs" />
     <Compile Include="Reglas Negocio\CajaServicio.cs" />
     <Compile Include="Reglas Negocio\ClienteServicio.cs" />
+    <Compile Include="Reglas Negocio\ExportacionServicio.cs" />
     <Compile Include="Reglas Negocio\Inventario.cs" />
     <Compile Include="Reglas Negocio\InventarioServicio.cs" />
   </ItemGroup>
