@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-
 using System.Text;
 using System.Threading.Tasks;
 using IRB_TECH.Datos;
@@ -51,5 +50,31 @@ namespace IRB_TECH.Negocio
                     return "Desconocido";
             }
         }
-    }
-}
+        public void CalcularTotales(List<Equipo> equipos, TipoPago pago,
+                                          out decimal subtotal, out decimal descuento,
+                                          out decimal itbis, out decimal total)
+        {
+            subtotal = 0;
+            foreach (Equipo equipo in equipos)
+            {
+                subtotal += equipo.Precio;
+            }
+
+            descuento = Math.Round(subtotal * PorcentajeDescuento(pago, equipos.Count), 2);
+            itbis = Math.Round((subtotal - descuento) * TasaItbis, 2);
+            total = subtotal - descuento + itbis;
+        }
+
+        public Factura Vender(Cliente cliente, List<Equipo> equipos, TipoPago pago)
+        {
+            if (cliente == null)
+                throw new VentaInvalidaException("Debes seleccionar o guardar un cliente.");
+
+            if (equipos == null || equipos.Count == 0)
+                throw new VentaInvalidaException("La venta debe tener al menos un equipo.");
+
+            foreach (Equipo equipo in equipos)
+            {
+                if (equipo.Estado != EstadoEquipo.Disponible)
+                    throw new EquipoNoDisponibleException(equipo.Imei, equipo.Estado);
+            }

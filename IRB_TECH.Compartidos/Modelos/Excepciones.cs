@@ -40,4 +40,11 @@ namespace IRB_TECH.Modelos
         {
         }
     }
+    public class VentaInvalidaException : Exception
+    {
+        public VentaInvalidaException(string mensaje) : base(mensaje)
+        {
+        }
+    }
 }
+
