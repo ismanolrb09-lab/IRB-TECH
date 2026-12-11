@@ -41,6 +41,12 @@
             this.txtTelefono = new System.Windows.Forms.TextBox();
             this.btnGuardarCliente = new System.Windows.Forms.Button();
             this.lblClienteEstado = new System.Windows.Forms.Label();
+            this.lblequiposdispoblee = new System.Windows.Forms.Label();
+            this.lstDisponibles = new System.Windows.Forms.ListBox();
+            this.btnAgregarCarrito = new System.Windows.Forms.Button();
+            this.btnQuitar = new System.Windows.Forms.Button();
+            this.lblventaactuall = new System.Windows.Forms.Label();
+            this.lstCarrito = new System.Windows.Forms.ListBox();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -166,12 +172,88 @@
             this.lblClienteEstado.Size = new System.Drawing.Size(0, 13);
             this.lblClienteEstado.TabIndex = 11;
             // 
+            // lblequiposdispoblee
+            // 
+            this.lblequiposdispoblee.AutoSize = true;
+            this.lblequiposdispoblee.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblequiposdispoblee.Location = new System.Drawing.Point(24, 205);
+            this.lblequiposdispoblee.Name = "lblequiposdispoblee";
+            this.lblequiposdispoblee.Size = new System.Drawing.Size(132, 17);
+            this.lblequiposdispoblee.TabIndex = 12;
+            this.lblequiposdispoblee.Text = "Equipos disponibles";
+            // 
+            // lstDisponibles
+            // 
+            this.lstDisponibles.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.lstDisponibles.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lstDisponibles.FormattingEnabled = true;
+            this.lstDisponibles.IntegralHeight = false;
+            this.lstDisponibles.ItemHeight = 17;
+            this.lstDisponibles.Location = new System.Drawing.Point(24, 230);
+            this.lstDisponibles.Name = "lstDisponibles";
+            this.lstDisponibles.Size = new System.Drawing.Size(470, 330);
+            this.lstDisponibles.TabIndex = 13;
+            // 
+            // btnAgregarCarrito
+            // 
+            this.btnAgregarCarrito.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(74)))), ((int)(((byte)(183)))));
+            this.btnAgregarCarrito.FlatAppearance.BorderSize = 0;
+            this.btnAgregarCarrito.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAgregarCarrito.Location = new System.Drawing.Point(510, 330);
+            this.btnAgregarCarrito.Name = "btnAgregarCarrito";
+            this.btnAgregarCarrito.Size = new System.Drawing.Size(50, 40);
+            this.btnAgregarCarrito.TabIndex = 14;
+            this.btnAgregarCarrito.Text = ">>";
+            this.btnAgregarCarrito.UseVisualStyleBackColor = false;
+            // 
+            // btnQuitar
+            // 
+            this.btnQuitar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(74)))), ((int)(((byte)(183)))));
+            this.btnQuitar.FlatAppearance.BorderSize = 0;
+            this.btnQuitar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuitar.Location = new System.Drawing.Point(510, 380);
+            this.btnQuitar.Name = "btnQuitar";
+            this.btnQuitar.Size = new System.Drawing.Size(50, 40);
+            this.btnQuitar.TabIndex = 15;
+            this.btnQuitar.Text = "<<";
+            this.btnQuitar.UseVisualStyleBackColor = false;
+            // 
+            // lblventaactuall
+            // 
+            this.lblventaactuall.AutoSize = true;
+            this.lblventaactuall.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblventaactuall.Location = new System.Drawing.Point(576, 205);
+            this.lblventaactuall.Name = "lblventaactuall";
+            this.lblventaactuall.Size = new System.Drawing.Size(84, 17);
+            this.lblventaactuall.TabIndex = 16;
+            this.lblventaactuall.Text = "Venta actual";
+            // 
+            // lstCarrito
+            // 
+            this.lstCarrito.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.lstCarrito.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lstCarrito.FormattingEnabled = true;
+            this.lstCarrito.IntegralHeight = false;
+            this.lstCarrito.ItemHeight = 17;
+            this.lstCarrito.Location = new System.Drawing.Point(576, 230);
+            this.lstCarrito.Name = "lstCarrito";
+            this.lstCarrito.Size = new System.Drawing.Size(470, 330);
+            this.lstCarrito.TabIndex = 17;
+            // 
             // FrmVentas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(239)))), ((int)(((byte)(232)))));
             this.ClientSize = new System.Drawing.Size(1280, 720);
+            this.Controls.Add(this.lstCarrito);
+            this.Controls.Add(this.lblventaactuall);
+            this.Controls.Add(this.btnQuitar);
+            this.Controls.Add(this.btnAgregarCarrito);
+            this.Controls.Add(this.lstDisponibles);
+            this.Controls.Add(this.lblequiposdispoblee);
             this.Controls.Add(this.lblClienteEstado);
             this.Controls.Add(this.btnGuardarCliente);
             this.Controls.Add(this.txtTelefono);
@@ -209,5 +291,11 @@
         private System.Windows.Forms.TextBox txtTelefono;
         private System.Windows.Forms.Button btnGuardarCliente;
         private System.Windows.Forms.Label lblClienteEstado;
+        private System.Windows.Forms.Label lblequiposdispoblee;
+        private System.Windows.Forms.ListBox lstDisponibles;
+        private System.Windows.Forms.Button btnAgregarCarrito;
+        private System.Windows.Forms.Button btnQuitar;
+        private System.Windows.Forms.Label lblventaactuall;
+        private System.Windows.Forms.ListBox lstCarrito;
     }
 }
