@@ -47,6 +47,14 @@
             this.btnQuitar = new System.Windows.Forms.Button();
             this.lblventaactuall = new System.Windows.Forms.Label();
             this.lstCarrito = new System.Windows.Forms.ListBox();
+            this.lblformadepagoo = new System.Windows.Forms.Label();
+            this.cboPago = new System.Windows.Forms.ComboBox();
+            this.lblSubtotal = new System.Windows.Forms.Label();
+            this.lblDescuento = new System.Windows.Forms.Label();
+            this.lblItbis = new System.Windows.Forms.Label();
+            this.lblTotal = new System.Windows.Forms.Label();
+            this.btnVender = new System.Windows.Forms.Button();
+            this.lblAviso = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -242,12 +250,103 @@
             this.lstCarrito.Size = new System.Drawing.Size(470, 330);
             this.lstCarrito.TabIndex = 17;
             // 
+            // lblformadepagoo
+            // 
+            this.lblformadepagoo.AutoSize = true;
+            this.lblformadepagoo.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblformadepagoo.Location = new System.Drawing.Point(1062, 205);
+            this.lblformadepagoo.Name = "lblformadepagoo";
+            this.lblformadepagoo.Size = new System.Drawing.Size(101, 17);
+            this.lblformadepagoo.TabIndex = 18;
+            this.lblformadepagoo.Text = "Forma de pago";
+            // 
+            // cboPago
+            // 
+            this.cboPago.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cboPago.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboPago.FormattingEnabled = true;
+            this.cboPago.Location = new System.Drawing.Point(1062, 230);
+            this.cboPago.Name = "cboPago";
+            this.cboPago.Size = new System.Drawing.Size(121, 21);
+            this.cboPago.TabIndex = 19;
+            // 
+            // lblSubtotal
+            // 
+            this.lblSubtotal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblSubtotal.Location = new System.Drawing.Point(1062, 285);
+            this.lblSubtotal.Name = "lblSubtotal";
+            this.lblSubtotal.Size = new System.Drawing.Size(194, 22);
+            this.lblSubtotal.TabIndex = 20;
+            this.lblSubtotal.Text = "label1";
+            // 
+            // lblDescuento
+            // 
+            this.lblDescuento.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblDescuento.Location = new System.Drawing.Point(1062, 312);
+            this.lblDescuento.Name = "lblDescuento";
+            this.lblDescuento.Size = new System.Drawing.Size(194, 22);
+            this.lblDescuento.TabIndex = 21;
+            this.lblDescuento.Text = "label1";
+            // 
+            // lblItbis
+            // 
+            this.lblItbis.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblItbis.Location = new System.Drawing.Point(1062, 339);
+            this.lblItbis.Name = "lblItbis";
+            this.lblItbis.Size = new System.Drawing.Size(194, 22);
+            this.lblItbis.TabIndex = 22;
+            this.lblItbis.Text = "label1";
+            // 
+            // lblTotal
+            // 
+            this.lblTotal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblTotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(110)))), ((int)(((byte)(86)))));
+            this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotal.ForeColor = System.Drawing.Color.White;
+            this.lblTotal.Location = new System.Drawing.Point(1062, 385);
+            this.lblTotal.Name = "lblTotal";
+            this.lblTotal.Size = new System.Drawing.Size(194, 50);
+            this.lblTotal.TabIndex = 23;
+            this.lblTotal.Text = "label1";
+            this.lblTotal.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // btnVender
+            // 
+            this.btnVender.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnVender.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(110)))), ((int)(((byte)(86)))));
+            this.btnVender.FlatAppearance.BorderSize = 0;
+            this.btnVender.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVender.Location = new System.Drawing.Point(1062, 450);
+            this.btnVender.Name = "btnVender";
+            this.btnVender.Size = new System.Drawing.Size(194, 44);
+            this.btnVender.TabIndex = 24;
+            this.btnVender.Text = "Registrar venta";
+            this.btnVender.UseVisualStyleBackColor = false;
+            // 
+            // lblAviso
+            // 
+            this.lblAviso.AutoSize = true;
+            this.lblAviso.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAviso.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(110)))), ((int)(((byte)(86)))));
+            this.lblAviso.Location = new System.Drawing.Point(24, 580);
+            this.lblAviso.Name = "lblAviso";
+            this.lblAviso.Size = new System.Drawing.Size(0, 21);
+            this.lblAviso.TabIndex = 25;
+            // 
             // FrmVentas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(239)))), ((int)(((byte)(232)))));
             this.ClientSize = new System.Drawing.Size(1280, 720);
+            this.Controls.Add(this.lblAviso);
+            this.Controls.Add(this.btnVender);
+            this.Controls.Add(this.lblTotal);
+            this.Controls.Add(this.lblItbis);
+            this.Controls.Add(this.lblDescuento);
+            this.Controls.Add(this.lblSubtotal);
+            this.Controls.Add(this.cboPago);
+            this.Controls.Add(this.lblformadepagoo);
             this.Controls.Add(this.lstCarrito);
             this.Controls.Add(this.lblventaactuall);
             this.Controls.Add(this.btnQuitar);
@@ -297,5 +396,13 @@
         private System.Windows.Forms.Button btnQuitar;
         private System.Windows.Forms.Label lblventaactuall;
         private System.Windows.Forms.ListBox lstCarrito;
+        private System.Windows.Forms.Label lblformadepagoo;
+        private System.Windows.Forms.ComboBox cboPago;
+        private System.Windows.Forms.Label lblSubtotal;
+        private System.Windows.Forms.Label lblDescuento;
+        private System.Windows.Forms.Label lblItbis;
+        private System.Windows.Forms.Label lblTotal;
+        private System.Windows.Forms.Button btnVender;
+        private System.Windows.Forms.Label lblAviso;
     }
 }
