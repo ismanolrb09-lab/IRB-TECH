@@ -81,7 +81,7 @@
             // 
             // mnuVolver
             // 
-            this.mnuVolver.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.mnuVolver.ForeColor = System.Drawing.Color.White;
             this.mnuVolver.Name = "mnuVolver";
             this.mnuVolver.Size = new System.Drawing.Size(65, 24);
             this.mnuVolver.Text = "Volver";
@@ -372,6 +372,7 @@
             this.MainMenuStrip = this.menuStrip1;
             this.Name = "FrmEquipos";
             this.Text = "Equipos";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.menuSuperior.ResumeLayout(false);
             this.menuSuperior.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEquipos)).EndInit();
