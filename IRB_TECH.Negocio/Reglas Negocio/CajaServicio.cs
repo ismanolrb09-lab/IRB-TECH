@@ -12,6 +12,7 @@ namespace IRB_TECH.Negocio
         public const decimal TasaItbis = 0.18m;
 
         private readonly VentaRepositorio _ventas = new VentaRepositorio();
+        private readonly EquipoRepositorio _equipos = new EquipoRepositorio();
 
         // Evento propio: se dispara cada vez que se registra una venta
         public event EventHandler<VentaRegistradaEventArgs> VentaRegistrada;
@@ -77,6 +78,13 @@ namespace IRB_TECH.Negocio
             {
                 if (equipo.Estado != EstadoEquipo.Disponible)
                     throw new EquipoNoDisponibleException(equipo.Imei, equipo.Estado);
+
+                // Se vuelve a consultar la base: otro usuario pudo haber vendido o eliminado el equipo
+                Equipo actual = _equipos.ObtenerPorId(equipo.Imei);
+                if (actual == null)
+                    throw new VentaInvalidaException("El equipo " + equipo.Imei + " ya no existe en el inventario.");
+                if (actual.Estado != EstadoEquipo.Disponible)
+                    throw new EquipoNoDisponibleException(actual.Imei, actual.Estado);
             }
 
             decimal subtotal, descuento, itbis, total;

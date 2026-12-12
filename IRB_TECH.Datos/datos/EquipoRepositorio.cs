@@ -25,7 +25,18 @@ namespace IRB_TECH.Datos
                 {
                     while (rd.Read())
                     {
-                        lista.Add(LeerEquipo(rd));
+                        // Si una fila de la base tiene datos que no cumplen las reglas (por ejemplo un IMEI
+                        // viejo mal escrito), se omite en lugar de tumbar toda la pantalla
+                        try
+                        {
+                            lista.Add(LeerEquipo(rd));
+                        }
+                        catch (ImeiInvalidoException)
+                        {
+                        }
+                        catch (ArgumentException)
+                        {
+                        }
                     }
                 }
             }

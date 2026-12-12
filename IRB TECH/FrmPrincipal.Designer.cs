@@ -29,11 +29,13 @@
         private void InitializeComponent()
         {
             this.menuLateral = new System.Windows.Forms.MenuStrip();
-            this.mnuLogo = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuLogo = new System.Windows.Forms.ToolStripLabel();
             this.mnuInicio = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuEquipos = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuVentas = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuClientes = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuReportes = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuGarantias = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuSalir = new System.Windows.Forms.ToolStripMenuItem();
             this.lblBienvenida = new System.Windows.Forms.Label();
             this.lblTituloTotal = new System.Windows.Forms.Label();
@@ -57,7 +59,9 @@
             this.mnuLogo,
             this.mnuInicio,
             this.mnuEquipos,
+            this.mnuClientes,
             this.mnuVentas,
+            this.mnuGarantias,
             this.mnuReportes,
             this.mnuSalir});
             this.menuLateral.Location = new System.Drawing.Point(0, 0);
@@ -71,7 +75,9 @@
             this.mnuLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(33)))), ((int)(((byte)(92)))));
             this.mnuLogo.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.mnuLogo.Name = "mnuLogo";
-            this.mnuLogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(203)))), ((int)(((byte)(246)))));
+            this.mnuLogo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.mnuLogo.AutoSize = false;
+            this.mnuLogo.ForeColor = System.Drawing.Color.White;
             this.mnuLogo.Padding = new System.Windows.Forms.Padding(10, 20, 10, 30);
             this.mnuLogo.Size = new System.Drawing.Size(195, 91);
             this.mnuLogo.Text = "IRB TECH";
@@ -92,6 +98,14 @@
             this.mnuEquipos.Size = new System.Drawing.Size(195, 49);
             this.mnuEquipos.Text = "Equipos";
             // 
+            // mnuClientes
+            // 
+            this.mnuClientes.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(203)))), ((int)(((byte)(246)))));
+            this.mnuClientes.Name = "mnuClientes";
+            this.mnuClientes.Padding = new System.Windows.Forms.Padding(10, 12, 10, 12);
+            this.mnuClientes.Size = new System.Drawing.Size(195, 49);
+            this.mnuClientes.Text = "Clientes";
+            // 
             // mnuVentas
             // 
             this.mnuVentas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(203)))), ((int)(((byte)(246)))));
@@ -99,6 +113,14 @@
             this.mnuVentas.Padding = new System.Windows.Forms.Padding(10, 12, 10, 12);
             this.mnuVentas.Size = new System.Drawing.Size(195, 49);
             this.mnuVentas.Text = "Nueva venta";
+            // 
+            // mnuGarantias
+            // 
+            this.mnuGarantias.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(203)))), ((int)(((byte)(246)))));
+            this.mnuGarantias.Name = "mnuGarantias";
+            this.mnuGarantias.Padding = new System.Windows.Forms.Padding(10, 12, 10, 12);
+            this.mnuGarantias.Size = new System.Drawing.Size(195, 49);
+            this.mnuGarantias.Text = "Garantías";
             // 
             // mnuReportes
             // 
@@ -129,8 +151,8 @@
             // 
             // lblTituloTotal
             // 
-            this.lblTituloTotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(225)))), ((int)(((byte)(203)))));
-            this.lblTituloTotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(4)))), ((int)(((byte)(52)))), ((int)(((byte)(44)))));
+            this.lblTituloTotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(33)))), ((int)(((byte)(92)))));
+            this.lblTituloTotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(212)))), ((int)(((byte)(240)))));
             this.lblTituloTotal.Location = new System.Drawing.Point(234, 100);
             this.lblTituloTotal.Name = "lblTituloTotal";
             this.lblTituloTotal.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -142,9 +164,9 @@
             // 
             // lblTotal
             // 
-            this.lblTotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(225)))), ((int)(((byte)(203)))));
+            this.lblTotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(33)))), ((int)(((byte)(92)))));
             this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 28F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(4)))), ((int)(((byte)(52)))), ((int)(((byte)(44)))));
+            this.lblTotal.ForeColor = System.Drawing.Color.White;
             this.lblTotal.Location = new System.Drawing.Point(234, 138);
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
@@ -155,8 +177,8 @@
             // 
             // lblTituloDisponibles
             // 
-            this.lblTituloDisponibles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(203)))), ((int)(((byte)(246)))));
-            this.lblTituloDisponibles.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(33)))), ((int)(((byte)(92)))));
+            this.lblTituloDisponibles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(110)))), ((int)(((byte)(86)))));
+            this.lblTituloDisponibles.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(212)))), ((int)(((byte)(240)))));
             this.lblTituloDisponibles.Location = new System.Drawing.Point(792, 100);
             this.lblTituloDisponibles.Name = "lblTituloDisponibles";
             this.lblTituloDisponibles.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -168,9 +190,9 @@
             // 
             // lblDisponibles
             // 
-            this.lblDisponibles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(203)))), ((int)(((byte)(246)))));
+            this.lblDisponibles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(110)))), ((int)(((byte)(86)))));
             this.lblDisponibles.Font = new System.Drawing.Font("Segoe UI", 28F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDisponibles.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(33)))), ((int)(((byte)(92)))));
+            this.lblDisponibles.ForeColor = System.Drawing.Color.White;
             this.lblDisponibles.Location = new System.Drawing.Point(792, 138);
             this.lblDisponibles.Name = "lblDisponibles";
             this.lblDisponibles.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
@@ -181,8 +203,8 @@
             // 
             // lblTituloValor
             // 
-            this.lblTituloValor.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(196)))), ((int)(((byte)(179)))));
-            this.lblTituloValor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(74)))), ((int)(((byte)(27)))), ((int)(((byte)(12)))));
+            this.lblTituloValor.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(74)))), ((int)(((byte)(183)))));
+            this.lblTituloValor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(212)))), ((int)(((byte)(240)))));
             this.lblTituloValor.Location = new System.Drawing.Point(1350, 100);
             this.lblTituloValor.Name = "lblTituloValor";
             this.lblTituloValor.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -194,9 +216,9 @@
             // 
             // lblValor
             // 
-            this.lblValor.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(196)))), ((int)(((byte)(179)))));
+            this.lblValor.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(74)))), ((int)(((byte)(183)))));
             this.lblValor.Font = new System.Drawing.Font("Segoe UI", 28F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblValor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(74)))), ((int)(((byte)(27)))), ((int)(((byte)(12)))));
+            this.lblValor.ForeColor = System.Drawing.Color.White;
             this.lblValor.Location = new System.Drawing.Point(1350, 138);
             this.lblValor.Name = "lblValor";
             this.lblValor.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
@@ -236,7 +258,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(239)))), ((int)(((byte)(232)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(245)))));
             this.ClientSize = new System.Drawing.Size(1920, 1163);
             this.Controls.Add(this.lstMarcas);
             this.Controls.Add(this.label1);
@@ -266,10 +288,12 @@
         #endregion
 
         private System.Windows.Forms.MenuStrip menuLateral;
-        private System.Windows.Forms.ToolStripMenuItem mnuLogo;
+        private System.Windows.Forms.ToolStripLabel mnuLogo;
         private System.Windows.Forms.ToolStripMenuItem mnuInicio;
         private System.Windows.Forms.ToolStripMenuItem mnuEquipos;
+        private System.Windows.Forms.ToolStripMenuItem mnuClientes;
         private System.Windows.Forms.ToolStripMenuItem mnuVentas;
+        private System.Windows.Forms.ToolStripMenuItem mnuGarantias;
         private System.Windows.Forms.ToolStripMenuItem mnuReportes;
         private System.Windows.Forms.ToolStripMenuItem mnuSalir;
         private System.Windows.Forms.Label lblBienvenida;

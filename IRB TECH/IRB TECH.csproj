@@ -52,6 +52,18 @@
     <Compile Include="FrmEquipos.Designer.cs">
       <DependentUpon>FrmEquipos.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmClientes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmClientes.Designer.cs">
+      <DependentUpon>FrmClientes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmGarantias.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmGarantias.Designer.cs">
+      <DependentUpon>FrmGarantias.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmLogin.cs">
       <SubType>Form</SubType>
     </Compile>

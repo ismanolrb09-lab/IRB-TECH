@@ -16,8 +16,8 @@ namespace IRB_TECH
     {
         private readonly InventarioServicio _inventario = new InventarioServicio();
 
-        private Form _hijoActual;          // pantalla que esta abierta encima del dashboard
-        private int _maximoMarca = 1;      // para calcular el largo de las barras
+        private Form _hijoActual; // pantalla que esta abierta encima del dashboard
+        private int _maximoMarca = 1; // para calcular el largo de las barras
         private int _altoMarcas = 140;
 
         private readonly Color[] _coloresBarras =
@@ -34,7 +34,9 @@ namespace IRB_TECH
             Resize += FrmPrincipal_Resize;
             mnuInicio.Click += mnuInicio_Click;
             mnuEquipos.Click += mnuEquipos_Click;
+            mnuClientes.Click += mnuClientes_Click;
             mnuVentas.Click += mnuVentas_Click;
+            mnuGarantias.Click += mnuGarantias_Click;
             mnuReportes.Click += mnuReportes_Click;
             mnuSalir.Click += mnuSalir_Click;
             lstMarcas.DrawItem += lstMarcas_DrawItem;
@@ -53,7 +55,7 @@ namespace IRB_TECH
             Acomodar();
         }
 
-        // Acomoda el dashboard y la pantalla abierta segun el tamaño de la ventana
+        //Acomoda el dashboard y la pantalla abierta segun el tamaño de la ventana
         private void Acomodar()
         {
             int izquierda = menuLateral.Width + 32;
@@ -82,7 +84,7 @@ namespace IRB_TECH
             }
         }
 
-        // ---------- Abrir pantallas encima del dashboard (el menu de la izquierda queda visible) ----------
+        // Abrir pantallas encima del dashboard (el menu de la izquierda queda visible)
 
         private void AbrirEnPantalla(Form hijo, ToolStripMenuItem opcion)
         {
@@ -97,11 +99,15 @@ namespace IRB_TECH
             hijo.MinimumSize = Size.Empty;
             hijo.FormClosed += Hijo_FormClosed;
 
+            hijo.StartPosition = FormStartPosition.Manual;
+
             _hijoActual = hijo;
+            MostrarTablero(false);// se esconde el dashboard mientras hay una pantalla abierta
             Controls.Add(hijo);
             Acomodar();
             hijo.BringToFront();
             hijo.Show();
+            Acomodar(); // otra vez, ya con la pantalla visible
 
             Resaltar(opcion);
         }
@@ -109,7 +115,7 @@ namespace IRB_TECH
         private void CerrarHijo()
         {
             if (_hijoActual != null)
-                _hijoActual.Close();   // dispara Hijo_FormClosed
+                _hijoActual.Close();// dispara Hijo_FormClosed
         }
 
         private void Hijo_FormClosed(object sender, FormClosedEventArgs e)
@@ -118,14 +124,27 @@ namespace IRB_TECH
             Controls.Remove(hijo);
             _hijoActual = null;
 
+            MostrarTablero(true);
             Resaltar(mnuInicio);
             CargarResumen();
+        }
+
+        // Muestra u oculta las piezas del dashboard
+        private void MostrarTablero(bool visible)
+        {
+            Control[] piezas = { lblBienvenida, lblTituloTotal, lblTotal, lblTituloDisponibles,
+                                 lblDisponibles, lblTituloValor, lblValor, label1, lstMarcas };
+
+            foreach (Control pieza in piezas)
+            {
+                pieza.Visible = visible;
+            }
         }
 
         // Marca en el menu la opcion que esta activa
         private void Resaltar(ToolStripMenuItem activa)
         {
-            ToolStripMenuItem[] opciones = { mnuInicio, mnuEquipos, mnuVentas, mnuReportes };
+            ToolStripMenuItem[] opciones = { mnuInicio, mnuEquipos, mnuClientes, mnuVentas, mnuGarantias, mnuReportes };
 
             foreach (ToolStripMenuItem opcion in opciones)
             {
@@ -137,7 +156,7 @@ namespace IRB_TECH
             activa.ForeColor = Color.White;
         }
 
-        // ---------- Dashboard ----------
+        //Dashboard
 
         private void CargarResumen()
         {
@@ -205,7 +224,7 @@ namespace IRB_TECH
                                 e.Bounds.Right - 12, e.Bounds.Bottom - 1);
         }
 
-        // ---------- Menu ----------
+        // Menu 
 
         private void mnuInicio_Click(object sender, EventArgs e)
         {
@@ -215,6 +234,16 @@ namespace IRB_TECH
         private void mnuEquipos_Click(object sender, EventArgs e)
         {
             AbrirEnPantalla(new FrmEquipos(), mnuEquipos);
+        }
+
+        private void mnuClientes_Click(object sender, EventArgs e)
+        {
+            AbrirEnPantalla(new FrmClientes(), mnuClientes);
+        }
+
+        private void mnuGarantias_Click(object sender, EventArgs e)
+        {
+            AbrirEnPantalla(new FrmGarantias(), mnuGarantias);
         }
 
         private void mnuVentas_Click(object sender, EventArgs e)

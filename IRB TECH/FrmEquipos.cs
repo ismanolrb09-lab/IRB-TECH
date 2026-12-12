@@ -132,6 +132,15 @@ namespace IRB_TECH
             if (dgvEquipos.Columns["Precio"] != null)
                 dgvEquipos.Columns["Precio"].DefaultCellStyle.Format = "N2";
 
+            if (dgvEquipos.Columns["Imei"] != null)
+                dgvEquipos.Columns["Imei"].HeaderText = "IMEI";
+            if (dgvEquipos.Columns["Condicion"] != null)
+                dgvEquipos.Columns["Condicion"].HeaderText = "Condición";
+            if (dgvEquipos.Columns["Almacenamiento"] != null)
+                dgvEquipos.Columns["Almacenamiento"].HeaderText = "GB";
+            if (dgvEquipos.Columns["MesesGarantia"] != null)
+                dgvEquipos.Columns["MesesGarantia"].HeaderText = "Garantía (meses)";
+
             lblTotal.Text = "Mostrando " + lista.Count + " equipo(s)";
         }
 
@@ -181,8 +190,11 @@ namespace IRB_TECH
         {
             try
             {
+                // Se acepta punto o coma como decimal; se cambia la coma por punto para que "10,5" no se lea como 105
                 decimal precio;
-                if (!decimal.TryParse(txtPrecio.Text, out precio))
+                string textoPrecio = txtPrecio.Text.Trim().Replace(',', '.');
+                if (!decimal.TryParse(textoPrecio, System.Globalization.NumberStyles.AllowDecimalPoint,
+                                      System.Globalization.CultureInfo.InvariantCulture, out precio))
                 {
                     MessageBox.Show("El precio debe ser un número.", "Dato inválido",
                                     MessageBoxButtons.OK, MessageBoxIcon.Warning);

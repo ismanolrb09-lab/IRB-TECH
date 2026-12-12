@@ -91,13 +91,13 @@ namespace IRB_TECH
             int altoListas = alto - yListas - 80;
             int yMedio = yListas + altoListas / 2;
 
-            // Cliente (ancho completo)
+            //Cliente (ancho completo)
             lblcedulaa.SetBounds(margen, 88, util, 26);
             lblclientee.Location = new Point(margen, 122);
             cboCliente.SetBounds(margen, 144, 460, 28);
             lblClienteEstado.Location = new Point(margen + 480, 148);
 
-            // Equipos disponibles | botones | venta actual
+            //Equipos disponibles | botones | venta actual
             lblequiposdispoblee.SetBounds(xLista, yBarras, anchoLista, 26);
             dgvDisponibles.SetBounds(xLista, yListas, anchoLista, altoListas);
             btnAgregarCarrito.SetBounds(xBotones, yMedio - 46, anchoBotones, 40);
@@ -105,7 +105,7 @@ namespace IRB_TECH
             lblventaactuall.SetBounds(xCarrito, yBarras, anchoLista, 26);
             lstCarrito.SetBounds(xCarrito, yListas, anchoLista, altoListas);
 
-            // Pago y resumen (a la derecha)
+            //Pago y resumen (a la derecha)
             lblformadepagoo.SetBounds(xResumen, yBarras, anchoResumen, 26);
             cboPago.SetBounds(xResumen, yListas + 6, anchoResumen, 28);
             lblSubtotal.SetBounds(xResumen + 2, yListas + 62, anchoResumen, 24);
@@ -114,7 +114,7 @@ namespace IRB_TECH
             btnVender.SetBounds(xResumen, yListas + altoListas - 50, anchoResumen, 50);
             lblTotal.SetBounds(xResumen, yListas + altoListas - 128, anchoResumen, 62);
 
-            // Aviso abajo, ancho completo
+            //Aviso abajo, ancho completo
             lblAviso.SetBounds(margen, alto - 60, util, 40);
         }
 
@@ -139,7 +139,7 @@ namespace IRB_TECH
             }
         }
 
-        // Devuelve el cliente elegido en la lista (o null si lo escrito no coincide con ninguno)
+        //Devuelve el cliente elegido en la lista (o null si lo escrito no coincide con ninguno)
         private Cliente ClienteSeleccionado()
         {
             int posicion = cboCliente.FindStringExact(cboCliente.Text);
@@ -271,7 +271,8 @@ namespace IRB_TECH
                 TipoPago pago = (TipoPago)Enum.Parse(typeof(TipoPago), cboPago.Text);
                 Factura factura = _caja.Vender(_clienteActual, _carrito, pago);
 
-                MessageBox.Show("Venta registrada.\nFactura #" + factura.VentaId + "\nTotal: " + factura.Total.ToDinero(),
+                MessageBox.Show("Venta registrada.\nFactura #" + factura.VentaId + "\n" + _caja.DescribirPago(pago) +
+                                "\nTotal: " + factura.Total.ToDinero(),
                                 "Venta exitosa", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 _carrito.Clear();
